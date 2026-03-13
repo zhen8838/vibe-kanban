@@ -280,6 +280,7 @@ fn default_discovered_options() -> crate::executor_discovery::ExecutorDiscovered
                 ("opus", "Opus"),
                 ("opus[1m]", "Opus (1M context)"),
                 ("sonnet", "Sonnet"),
+                ("sonnet[1m]", "Sonnet (1M context)"),
                 ("haiku", "Haiku"),
             ]
             .into_iter()

@@ -11,6 +11,20 @@ function toPrettyCase(value: string): string {
     .join(' ');
 }
 
+function supportsClaudeReasoning(modelId: string): boolean {
+  const normalized = modelId.toLowerCase();
+  return normalized.includes('sonnet') || normalized.includes('opus');
+}
+
+function defaultClaudeReasoningOptions(): ReasoningOption[] {
+  return [
+    { id: 'low', label: 'Low', is_default: false },
+    { id: 'medium', label: 'Medium', is_default: false },
+    { id: 'high', label: 'High', is_default: true },
+    { id: 'max', label: 'Max', is_default: false },
+  ];
+}
+
 export function getSelectedModel(
   models: ModelInfo[],
   selectedProviderId: string | null,
@@ -89,7 +103,9 @@ export function appendPresetModel(
         id: modelId,
         name: modelId,
         provider_id: providerId,
-        reasoning_options: [],
+        reasoning_options: supportsClaudeReasoning(modelId)
+          ? defaultClaudeReasoningOptions()
+          : [],
       },
       ...config.models,
     ],
